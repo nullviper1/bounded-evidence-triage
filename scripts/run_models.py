@@ -34,8 +34,8 @@ def evaluate(root, name, jobs):
     if not pending:
         return
     with (root / (name + ".log")).open("a") as log:
-        command = [root / "runtime" / "llama-server.exe", "-m", model,
-                   "--host", "127.0.0.1", "--port", "18731", "-ngl", "99",
+        command = [root / "cpu" / "llama-server.exe", "-m", model,
+                   "--host", "127.0.0.1", "--port", "18731", "-ngl", "0",
                    "-c", "4096", "-np", "4", "--no-webui", "-t", "4"]
         server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                   creationflags=subprocess.CREATE_NO_WINDOW)
