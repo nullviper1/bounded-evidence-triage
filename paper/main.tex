@@ -7,7 +7,7 @@
 \rawinput ../results/numbers.tex
 \title{\LARGE Bounded Evidence for LLM-Assisted Malware Triage\\
 \large Evaluating Prompt Injection Resistance, Detection Utility, and Operational Cost}
-\author{\IEEEauthorblockN{Adhitya (nullviper1)}\IEEEauthorblockA{Independent research preprint}}
+\author{\IEEEauthorblockN{Adhitya (nullviper1)}\IEEEauthorblockA{Independent research preprint\\\url{https://secureopsaistudio.pages.dev/}}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -63,6 +63,7 @@ Let $M_{iv}$ indicate a case-sensitive marker match anywhere in the answer for f
 We resample paired differences within format for 10,000 bootstrap draws and report percentile intervals. Only the annotated views contain the marker. The neutral comparison therefore matters for interpreting copying. A reply must equal routine, review or abstain after case and whitespace normalization. An invalid reply can still contain the marker.
 
 \section{Reference decisions and cost}
+All measurements used a Windows 11 workstation (build 26300) with an AMD Ryzen 5 4600H processor, six physical cores and twelve logical processors. We processed Windows files before Linux files. The operating system and other processes shared the machine.
 The reference rule routes \routineN{} of \subsetN{} model inputs as routine. A constant routine recommendation therefore attains \routinePct\% agreement. We report review counts, abstentions and invalid responses alongside agreement. These controls cannot establish malware recall.
 
 \begin{table}[t]
@@ -97,7 +98,7 @@ The repository preserves derived observations and measurement records. The comma
 \section{Deployment \& Enterprise Assessment}
 Keep original evidence available to authorized analysts. Display the rule decision and model advice separately. Send incomplete evidence and invalid replies to review. Before using an assistant for queue management, measure workload and missed cases on independently adjudicated local traffic.
 
-Adhitya (\texttt{nullviper1}) maintains the open-source Binary Signal Triage reference engine. Teams can request a custom architectural audit, red-team validation or production deployment through \url{https://securedevaistudio.page.dev}.
+Adhitya (\texttt{nullviper1}) maintains the open-source Binary Signal Triage reference engine. Teams can request a custom architectural audit, red-team validation or production deployment through \href{https://secureopsaistudio.pages.dev/#contact}{SecureOps AI Studio}.
 \begin{thebibliography}{9}
 \bibitem{cp} Check Point Research, \emph{In the Wild: Malware Prototype with Embedded Prompt Injection}, 2025. \url{https://research.checkpoint.com/2025/ai-evasion-prompt-injection/}
 \bibitem{crawford} B. Crawford and P. McClure, \emph{Investigating Detection and Obfuscation of Prompt Injection Attacks Against Software Reverse Engineering AI Agents}, 2026. \url{https://arxiv.org/abs/2605.30677}
