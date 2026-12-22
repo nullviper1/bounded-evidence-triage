@@ -1,0 +1,9 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The original manuscript, figures, and study documentation in this artifact
+are offered under CC BY 4.0 to the extent that the publisher holds rights.
+Credit the preprint title, publisher handle nullviper1, released version,
+and source repository. Indicate modifications. This notice does not grant
+rights in any cited third-party work or imply an endorsement.
+
+License: https://creativecommons.org/licenses/by/4.0/legalcode

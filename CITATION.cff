@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the independent preprint and the version of the data used."
+title: "Bounded Evidence for LLM-Assisted Malware Triage"
+type: software
+authors:
+  - name: "Adhitya (nullviper1)"
+version: 1.0.0
+repository-code: https://github.com/nullviper1/bounded-evidence-triage
+license: MIT
+preferred-citation:
+  type: report
+  title: "Bounded Evidence for LLM-Assisted Malware Triage: Evaluating Prompt Injection Resistance, Detection Utility, and Operational Cost"
+  authors:
+    - name: "Adhitya (nullviper1)"
+  year: 2026
+  version: 1.0.0
+  url: https://github.com/nullviper1/bounded-evidence-triage/releases/tag/v1.0.0

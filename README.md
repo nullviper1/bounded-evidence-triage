@@ -43,3 +43,7 @@ See [the protocol](research/protocol.md), [model plan](research/model-plan.md), 
 **Why include the historical comparison?** It measures how dropping byte frequencies changes two classifiers trained on labeled data. The installed files have no independently adjudicated malware labels, so we report their review counts separately.
 
 [Binary Signal Triage](https://github.com/nullviper1/binary-signal-triage/tree/99d00d7d3242db101c1a45d69f8b289fa93069a0) is the pinned reference engine.
+
+## Citation and reuse
+
+Use the [citation record](CITATION.cff) when referring to the study. The [MIT license](LICENSE) covers the code. The [CC BY 4.0 notice](LICENSE-MANUSCRIPT.txt) covers the original manuscript, figures and documentation. The [data guide](data/README.md) describes the provenance and reuse terms for the records.
