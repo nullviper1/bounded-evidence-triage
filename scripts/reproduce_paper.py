@@ -20,6 +20,39 @@ def table(rows):
     return "".join(" & ".join(map(str, row)) + r" \\" + "\n" for row in rows)
 
 
+def overview(selected):
+    """Plot every reference decision by file format and frozen sampling rank."""
+    dots = []
+    for row in selected:
+        i = row["index"]
+        x = 610 + 18 * (i % 28)
+        y = (62 if row["kind"] == "pe" else 270) + 18 * (i // 28)
+        if row["evidence"]["route"] == "routine":
+            dots.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#777"/>')
+        else:
+            dots.append(
+                f'<rect x="{x - 7}" y="{y - 7}" width="14" height="14" fill="white"/>'
+            )
+    count = sum(r["evidence"]["route"] == "routine" for r in selected)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 468" width="1160" height="468">
+<title>Reference decisions on {len(selected)} files</title>
+<rect width="1160" height="468" fill="#101010"/>
+<g fill="white" font-family="monospace" font-size="17">
+<text x="46" y="51" letter-spacing="2">ADHITYA  /  NULLVIPER1</text>
+<text x="605" y="35">WINDOWS PE</text><text x="605" y="243">LINUX ELF</text>
+<text x="605" y="450">● routine    ■ sent for review</text>
+<text x="46" y="167" font-family="Georgia,serif" font-size="65">Bounded Evidence</text>
+<text x="46" y="222" font-family="Georgia,serif" font-size="38">in malware triage</text>
+<path d="M46 275H537" stroke="#777"/>
+<text x="46" y="345" font-family="Georgia,serif" font-size="45">{count} of {len(selected)}</text>
+<text x="46" y="385" font-size="20">files routed as routine</text>
+<text x="46" y="417" fill="#bbb">Deterministic reference rule</text>
+</g>
+{chr(10).join(dots)}
+</svg>
+"""
+
+
 def controls(data):
     verify(data)
     samples = json.loads((data / "measure.json").read_text())
@@ -87,6 +120,7 @@ def controls(data):
     }
     return {
         "controls.tex": table(cohort),
+        "overview.svg": overview(selected),
         "extraction.tex": table(timing),
         "features.tex": table(errors),
         "numbers.tex": "".join(
