@@ -1,4 +1,5 @@
 """Measure local extraction on the trusted OS control collection."""
+
 import hashlib
 import json
 import sys
@@ -14,7 +15,9 @@ def main(root, previous):
     excluded = set()
     for kind in ("pe", "elf"):
         old = previous / kind / "manifest.jsonl"
-        excluded.update(json.loads(line)["sha256"] for line in old.read_text().splitlines())
+        excluded.update(
+            json.loads(line)["sha256"] for line in old.read_text().splitlines()
+        )
     process = psutil.Process()
     results = []
     for kind in ("pe", "elf"):
@@ -32,14 +35,21 @@ def main(root, previous):
             start = time.perf_counter_ns()
             try:
                 obs = parse(data, kind)
-            except Exception:
+            except Exception:  # noqa: BLE001 - preserve every parser failure as an abstention
                 obs = Observations(kind=kind, status="worker_error", size=len(data))
             evidence = card(decide(obs))
             elapsed = time.perf_counter_ns() - start
             cpu_elapsed = time.process_time_ns() - cpu
-            results.append(dict(kind=kind, index=index, wall_ns=elapsed, cpu_ns=cpu_elapsed,
-                                peak_working_set=process.memory_info().peak_wset,
-                                evidence=json.loads(evidence)))
+            results.append(
+                {
+                    "kind": kind,
+                    "index": index,
+                    "wall_ns": elapsed,
+                    "cpu_ns": cpu_elapsed,
+                    "peak_working_set": process.memory_info().peak_wset,
+                    "evidence": json.loads(evidence),
+                }
+            )
         print(kind, len(rows), flush=True)
     temporary = root / "measure.tmp"
     temporary.write_text(json.dumps(results), encoding="utf-8")

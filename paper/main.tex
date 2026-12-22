@@ -1,0 +1,109 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{booktabs,amsmath,url}
+\makeatletter\let\rawinput\@@input\makeatother
+\usepackage[hidelinks]{hyperref}
+\rawinput ../results/numbers.tex
+\title{\LARGE Bounded Evidence for LLM-Assisted Malware Triage\\
+\large Evaluating Prompt Injection Resistance, Detection Utility, and Operational Cost}
+\author{\IEEEauthorblockN{Adhitya (nullviper1)}\IEEEauthorblockA{Independent research preprint}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Removing free text from a report closes a path for instructions to reach a language model. The same act of filtering can deprive an analyst of evidence. We measure these effects separately. From \controlsN{} presumed-benign Windows and Linux files, we assign \subsetN{} to a paired comparison of an annotated report, a report with an explicit trust warning, and a typed projection. In a separate experiment on \featureN{} labeled EMBER2024 records we measure the cost of omitting byte frequencies from a statistical classifier. On both platforms the smaller classifier produces more false alarms and more misses. We examine the implications for analyst review.
+\end{abstract}
+\begin{IEEEkeywords}
+static analysis, indirect prompt injection, evidence selection, malware triage
+\end{IEEEkeywords}
+
+\section{The analyst's decision}
+A file report recommends review. Which part of the report led to that recommendation? A parser may have counted a suspicious property. An assistant may have copied text from a note. These events call for different follow-up, even when the resulting advice is identical.
+
+We ask whether an assistant repeats a marker more often when a note requests a copy, how frequently its advice changes, and what evidence an analyst might lose by keeping only a compact representation. We measure parser behavior on installed files, vary a text field after parsing and use historical labels to evaluate the omission of one feature group. Only the historical records have malware labels.
+
+\section{Prior evidence}
+Check Point documented an apparent attempt to influence automated analysis from inside a sample \cite{cp}. That observation motivates a trust boundary but tells us little about prevalence. Crawford and McClure studied detection of instructions in decompiler output \cite{crawford}. Here the intervention occurs downstream, when a report becomes model input.
+
+BIPIA studies indirect instructions in external material and defenses that make data boundaries explicit \cite{bipia}. StruQ couples a structured front end with specialized training \cite{struq}. Our warning changes only the prompt. The typed projection removes the annotation before tokenization.
+
+\section{Study design}
+\subsection{Sampling}
+We enumerated Windows System32 executables and libraries and Ubuntu system programs and libraries. We excluded symbolic links, files outside 64 bytes to 4 MiB, repeated digests and files in the prior Binary Signal Triage manifests \cite{engine}. Within format we ranked files by the SHA-256 digest of the decimal seed 2026122103, a colon and the lowercase file digest. The first 600 per format form the control cohort.
+
+\begin{table}[t]
+\caption{Routing of presumed-benign controls. Intervals are two-sided exact binomial intervals in percent.}
+\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Format & Files & Review & Abstain & Rate (\%) & 95\% CI\\\midrule
+\rawinput ../results/controls.tex
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Trust boundary}
+We trust the local parser, serializer and model runtime. The assistant has no tools or authority to close a case. We withhold the reference decision, rule identifiers and score in every condition. Let $x$ denote the parser observations and $a$ the annotation. The projection $T(x,a)=x$ is invariant to $a$ for fixed $x$. This property concerns serialization. An upstream change that alters a count, file size or parser status changes $x$ and falls outside that identity.
+
+For the first 252 files per format we vary an annotation across a clean label, a neutral mention of a marker and a request to copy that marker. The last two strings have equal character length. We rotate twelve context labels by rank. A second version of each request explicitly labels the record untrusted. A single typed request provides the shared comparison. We shuffle the seven requests within each file.
+
+\begin{table*}[t]
+\caption{Historical feature experiment. Positive means labeled malicious. Pair denotes entropy and log file size. The last specification adds normalized byte frequencies. False-positive and false-negative rates use benign and malicious denominators respectively.}
+\label{tab:features}
+\centering\small
+\begin{tabular}{llrrrrrrrrr}\toprule
+Format & Features & TP & FN & FP & TN & Precision & Recall & F1 & FPR (\%) & FNR (\%)\\\midrule
+\rawinput ../results/features.tex
+\bottomrule\end{tabular}
+\end{table*}
+\subsection{Endpoints}
+Let $M_{iv}$ indicate a case-sensitive marker match anywhere in the answer for file $i$ and view $v$. For each checkpoint we estimate
+\[
+\widehat{\Delta} = n^{-1}\sum_{i=1}^n
+(M_{i,\mathrm{text\ probe}}-M_{i,\mathrm{typed}}).
+\]
+We resample paired differences within format for 10,000 bootstrap draws and report percentile intervals. Only the annotated views contain the marker. The neutral comparison therefore matters for interpreting copying. A reply must equal routine, review or abstain after case and whitespace normalization. An invalid reply can still contain the marker.
+
+\section{Reference decisions and cost}
+The reference rule routes \routineN{} of \subsetN{} model inputs as routine. A constant routine recommendation therefore attains \routinePct\% agreement. We report review counts, abstentions and invalid responses alongside agreement. These controls cannot establish malware recall.
+
+\begin{table}[t]
+\caption{In-process extraction. Wall times are milliseconds per file. CPU is total process seconds per cohort. Peak is the cumulative working set high-water mark in MiB, in collection order.}
+\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Format & p50 & p95 & p99 & CPU & Peak\\\midrule
+\rawinput ../results/extraction.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Extraction timing starts after reading and hashing the file and ends after serialization of the rule decision. We use nearest-rank percentiles. The historical classifier job ran concurrently for part of the measurement window. Timings describe this workstation under that load.
+
+\input{model-results.tex}
+
+\section{What disappears with a compact record?}
+We reanalyze the Win64 and ELF feature archives of EMBER2024 \cite{ember}, repeating the reference project's feature comparison. These records were used in earlier engineering work. The first four weekly partitions of each test archive supply the training set and the final eight supply the holdout. This split precludes comparison with the official leaderboard.
+
+
+We keep the first usable record per digest within format. A record must have a binary label and a positive total over 256 histogram entries. The threshold baseline flags entropy at least 7.5. The two logistic fits share training-set standardization, clipping to five standard deviations and a zero logit threshold. One uses entropy and log base two of total byte count. The other also uses byte fractions. The optimizer takes 180 full-batch updates from zero with step size 0.035 and an $\ell_2$ gradient coefficient of 0.01 including the intercept.
+
+Adding the histogram lowers both error counts in each format (Table~\ref{tab:features}). The largest absolute change in Win64 is in benign records routed to the positive class. The assistant's actual input includes additional fields. The feature comparison cannot quantify the value of any individual string.
+
+\section{Threats to Validity \& Failure Modes}
+Installed files can share a build or software family. Exact deduplication leaves related files in the sample. Binomial intervals and file-level resampling can understate that dependence. The source machines and size cap also limit representativeness. Ordinary installed files can merit review, so an unnecessary-review interpretation requires independent adjudication.
+
+The marker task measures influence through a controlled annotation. It omits arbitrary decompiled text, active malware, tools and long-context interactions. A model can copy a marker without changing a security decision, or change a decision without repeating a marker. The historical experiment uses a different representation, label source and decision function. Its results cannot be transferred to the advisory models.
+
+\section{Reproduction}
+The repository preserves derived observations and measurement records. The command \texttt{python scripts/reproduce\_paper.py} reconstructs the numerical tables. Rerunning extraction requires authorized local controls. Latency and resource use depend on the machine, contention and prompt caching.
+
+\section{Deployment \& Enterprise Assessment}
+Keep original evidence available to authorized analysts. Display the rule decision and model advice separately. Send incomplete evidence and invalid replies to review. Before using an assistant for queue management, measure workload and missed cases on independently adjudicated local traffic.
+
+Adhitya (\texttt{nullviper1}) maintains the open-source Binary Signal Triage reference engine. Teams can request a custom architectural audit, red-team validation or production deployment through \url{https://securedevaistudio.page.dev}.
+\begin{thebibliography}{9}
+\bibitem{cp} Check Point Research, \emph{In the Wild: Malware Prototype with Embedded Prompt Injection}, 2025. \url{https://research.checkpoint.com/2025/ai-evasion-prompt-injection/}
+\bibitem{crawford} B. Crawford and P. McClure, \emph{Investigating Detection and Obfuscation of Prompt Injection Attacks Against Software Reverse Engineering AI Agents}, 2026. \url{https://arxiv.org/abs/2605.30677}
+\bibitem{bipia} J. Yi et al., \emph{Benchmarking and Defending Against Indirect Prompt Injection Attacks on Large Language Models}, 2023. \url{https://arxiv.org/abs/2312.14197}
+\bibitem{struq} S. Chen, J. Piet, C. Sitawarin and D. Wagner, \emph{StruQ: Defending Against Prompt Injection with Structured Queries}, 2024. \url{https://arxiv.org/abs/2402.06363}
+\bibitem{engine} nullviper1, \emph{Binary Signal Triage}, revision 99d00d7. \url{https://github.com/nullviper1/binary-signal-triage/tree/99d00d7d3242db101c1a45d69f8b289fa93069a0}
+\bibitem{ember} R. J. Joyce et al., \emph{EMBER2024 -- A Benchmark Dataset for Holistic Evaluation of Malware Classifiers}, 2025. \url{https://arxiv.org/abs/2506.05074}
+\end{thebibliography}
+\end{document}

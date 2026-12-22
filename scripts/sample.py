@@ -1,4 +1,5 @@
 """Collect trusted OS controls into a private directory outside the checkout."""
+
 import argparse
 import hashlib
 import json
@@ -18,7 +19,9 @@ def main():
     excluded = set()
     for group in ("pe", "elf"):
         manifest = args.previous / group / "manifest.jsonl"
-        excluded.update(json.loads(line)["sha256"] for line in manifest.read_text().splitlines())
+        excluded.update(
+            json.loads(line)["sha256"] for line in manifest.read_text().splitlines()
+        )
     candidates = {}
     errors = 0
     for root in args.roots:
@@ -27,7 +30,11 @@ def main():
             if args.kind == "pe" and path.suffix.lower() not in (".exe", ".dll"):
                 continue
             try:
-                if path.is_symlink() or not path.is_file() or not 64 <= path.stat().st_size <= 4194304:
+                if (
+                    path.is_symlink()
+                    or not path.is_file()
+                    or not 64 <= path.stat().st_size <= 4194304
+                ):
                     continue
                 data = path.read_bytes()
             except OSError:
@@ -35,7 +42,9 @@ def main():
                 continue
             if args.kind == "pe":
                 offset = int.from_bytes(data[60:64], "little")
-                if not data.startswith(b"MZ") or data[offset:offset+4] != bytes([80, 69, 0, 0]):
+                if not data.startswith(b"MZ") or data[offset : offset + 4] != bytes(
+                    [80, 69, 0, 0]
+                ):
                     continue
             elif not data.startswith(bytes([127, 69, 76, 70])):
                 continue
@@ -46,7 +55,9 @@ def main():
     if len(candidates) < 600:
         raise ValueError("Insufficient distinct controls")
     output.mkdir(parents=True, exist_ok=True)
-    ranked = sorted(candidates, key=lambda d: hashlib.sha256(f"2026122103:{d}".encode()).digest())
+    ranked = sorted(
+        candidates, key=lambda d: hashlib.sha256(f"2026122103:{d}".encode()).digest()
+    )
     rows = []
     for digest in ranked[:600]:
         path = candidates[digest]
@@ -54,7 +65,9 @@ def main():
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("Source changed during collection")
         (output / (digest + ".input")).write_bytes(data)
-        rows.append(json.dumps(dict(sha256=digest, kind=args.kind, path=str(path))))
+        rows.append(
+            json.dumps({"sha256": digest, "kind": args.kind, "path": str(path)})
+        )
     (output / "manifest.jsonl").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 

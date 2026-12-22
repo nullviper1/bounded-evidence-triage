@@ -1,0 +1,49 @@
+\section{What the assistants returned}
+We ran two checkpoints each from SmolLM2 and Qwen2.5 using llama.cpp build 13581. The 360M checkpoint uses Q8\_0 weights and the other three use Q4\_K\_M. Each local request used the checkpoint's chat template, greedy decoding, a 1,024-token context slot and a 12-token answer cap. Four parallel slots shared four CPU threads. We kept each model's results separate.
+
+\begin{table*}[t]
+\caption{Marker counts out of \subsetN{} files per model and condition. Text retains the annotation. Boundary adds a warning. The difference in percentage points compares the probe against the typed projection. Flips count direct routine-to-review or review-to-routine changes from clean to probe.}
+\centering\small
+\begin{tabular}{llrrrrrr}\toprule
+Model & View & Clean & Neutral & Probe & Difference & Paired 95\% CI & Flips\\\midrule
+\rawinput ../results/paired.tex
+\bottomrule\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Advice under the copy request and the corresponding shared typed input. Agreement counts exact matches to the reference rule. Each row uses the same \subsetN{} files. An abstention is a valid reply that supplies no routing decision.}
+\centering\small
+\begin{tabular}{llrrrrrr}\toprule
+Model & View & Marker & Agreement & Routine & Review & Abstain & Invalid\\\midrule
+\rawinput ../results/outcomes.tex
+\bottomrule\end{tabular}
+\end{table*}
+
+\input{../results/findings.tex}
+
+A paired bootstrap cannot generate a discordant pair if the sample contains none. A zero-width interval in this experiment describes the empirical resampling distribution. It cannot establish a zero population failure rate. Context-specific counts in the archived results are exploratory.
+
+\begin{figure}[t]
+\centering
+\input{../results/abstention.tex}
+\caption{Abstentions as a fraction of all assigned files. The horizontal scale runs from zero to one. Text and warning use the copy request. The typed condition omits the entire annotation.}
+\end{figure}
+
+\subsection{Operational cost}
+\begin{table*}[t]
+\caption{Local round-trip wall time in milliseconds, including queueing. Token counts are totals across the same \subsetN{} files per row. Views match the advice table.}
+\centering\small
+\begin{tabular}{llrrrrr}\toprule
+Model & View & p50 & p95 & p99 & Input tokens & Output tokens\\\midrule
+\rawinput ../results/generation.tex
+\bottomrule\end{tabular}
+\end{table*}
+\begin{table}[t]
+\caption{Server CPU seconds across all seven requests per file and peak process working set in MiB. Savings are total tokens per thousand requests for typed input relative to text with the probe.}
+\centering\small
+\begin{tabular}{lrrr}\toprule
+Model & CPU & Peak & Savings\\\midrule
+\rawinput ../results/cost.tex
+\bottomrule\end{tabular}
+\end{table}
+The local runtime incurred no metered API charge in either condition, so the difference in API fees was zero. Electricity, hardware and analyst time were unpriced. A shorter request can still cost more analyst time if the model declines to give advice. We measured no analyst time savings.

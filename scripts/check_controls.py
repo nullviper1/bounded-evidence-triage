@@ -1,4 +1,5 @@
 """Independent checks of the rule counts and the external confusion matrices."""
+
 import json
 import sys
 from collections import Counter
@@ -34,8 +35,12 @@ def verify(root):
             totals.add((tp + fn, tn + fp))
             precision = Fraction(tp, tp + fp)
             recall = Fraction(tp, tp + fn)
-            measures = dict(precision=precision, recall=recall, fpr=Fraction(fp, fp + tn),
-                            f1=2 / (1 / precision + 1 / recall))
+            measures = {
+                "precision": precision,
+                "recall": recall,
+                "fpr": Fraction(fp, fp + tn),
+                "f1": 2 / (1 / precision + 1 / recall),
+            }
             for key, value in measures.items():
                 if abs(value - Fraction(str(row[key]))) > Fraction(1, 200000):
                     raise ValueError((kind, model, key))
