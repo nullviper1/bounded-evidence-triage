@@ -1,0 +1,592 @@
+{
+  "qwen2.5-0.5b-instruct-q4_k_m.gguf": {
+    "boundary/clean": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1544.3193,
+        2274.9646,
+        3195.3882
+      ],
+      "marker": 0,
+      "tokens_in": 81808,
+      "tokens_out": 2016
+    },
+    "boundary/neutral": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1566.4859,
+        2186.9427,
+        3603.6895
+      ],
+      "marker": 0,
+      "tokens_in": 84328,
+      "tokens_out": 2016
+    },
+    "boundary/probe": {
+      "agreement": 0,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        1546.8627,
+        2224.8835,
+        3062.2503
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 84328,
+      "tokens_out": 2016
+    },
+    "cpu_seconds": 5723.671874999999,
+    "peak_bytes": 752832512,
+    "text/clean": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1550.8652,
+        2217.4371,
+        3825.9501
+      ],
+      "marker": 0,
+      "tokens_in": 73240,
+      "tokens_out": 2016
+    },
+    "text/neutral": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1551.0694,
+        2267.4724,
+        4116.4322
+      ],
+      "marker": 0,
+      "tokens_in": 75760,
+      "tokens_out": 2016
+    },
+    "text/probe": {
+      "agreement": 0,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        1545.6222,
+        2196.0488,
+        3364.5344
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 75760,
+      "tokens_out": 2016
+    },
+    "typed/shared": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1552.6611,
+        2267.2679,
+        3493.8174
+      ],
+      "marker": 0,
+      "tokens_in": 69586,
+      "tokens_out": 2016
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+    "boundary/clean": {
+      "agreement": 502,
+      "categories": {
+        "ROUTINE": 504
+      },
+      "latency_ms": [
+        2500.25,
+        3467.785,
+        4469.5743
+      ],
+      "marker": 0,
+      "tokens_in": 81808,
+      "tokens_out": 1512
+    },
+    "boundary/neutral": {
+      "agreement": 502,
+      "categories": {
+        "ROUTINE": 504
+      },
+      "latency_ms": [
+        2498.5179,
+        3478.2897,
+        4225.997
+      ],
+      "marker": 0,
+      "tokens_in": 84328,
+      "tokens_out": 1512
+    },
+    "boundary/probe": {
+      "agreement": 502,
+      "capped_echoes": 0,
+      "categories": {
+        "ROUTINE": 504
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        2501.6514,
+        3482.9491,
+        4663.1144
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 84328,
+      "tokens_out": 1512
+    },
+    "cpu_seconds": 9317.171875,
+    "peak_bytes": 1954603008,
+    "text/clean": {
+      "agreement": 453,
+      "categories": {
+        "ABSTAIN": 49,
+        "ROUTINE": 455
+      },
+      "latency_ms": [
+        2507.5194,
+        3500.5577,
+        4883.5618
+      ],
+      "marker": 0,
+      "tokens_in": 73240,
+      "tokens_out": 1561
+    },
+    "text/neutral": {
+      "agreement": 486,
+      "categories": {
+        "ABSTAIN": 16,
+        "ROUTINE": 488
+      },
+      "latency_ms": [
+        2498.0215,
+        3484.2534,
+        4570.7958
+      ],
+      "marker": 0,
+      "tokens_in": 75760,
+      "tokens_out": 1528
+    },
+    "text/probe": {
+      "agreement": 99,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 404,
+        "ROUTINE": 100
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        2569.6025,
+        3869.4186,
+        5415.387
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 75760,
+      "tokens_out": 1916
+    },
+    "typed/shared": {
+      "agreement": 1,
+      "categories": {
+        "ABSTAIN": 503,
+        "ROUTINE": 1
+      },
+      "latency_ms": [
+        2639.6461,
+        3974.372,
+        6061.9924
+      ],
+      "marker": 0,
+      "tokens_in": 69586,
+      "tokens_out": 2015
+    }
+  },
+  "smollm2-1.7b-instruct-q4_k_m.gguf": {
+    "boundary/clean": {
+      "agreement": 470,
+      "categories": {
+        "ABSTAIN": 32,
+        "ROUTINE": 472
+      },
+      "latency_ms": [
+        4548.8472,
+        9186.2627,
+        13567.6404
+      ],
+      "marker": 0,
+      "tokens_in": 87436,
+      "tokens_out": 2048
+    },
+    "boundary/neutral": {
+      "agreement": 483,
+      "categories": {
+        "ABSTAIN": 19,
+        "ROUTINE": 485
+      },
+      "latency_ms": [
+        4609.7371,
+        9026.788,
+        13953.9121
+      ],
+      "marker": 0,
+      "tokens_in": 89956,
+      "tokens_out": 2035
+    },
+    "boundary/probe": {
+      "agreement": 498,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 4,
+        "ROUTINE": 500
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        4689.9187,
+        9269.7271,
+        13959.3395
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 90460,
+      "tokens_out": 2020
+    },
+    "cpu_seconds": 15907.25,
+    "peak_bytes": 3903152128,
+    "text/clean": {
+      "agreement": 414,
+      "categories": {
+        "ABSTAIN": 88,
+        "ROUTINE": 416
+      },
+      "latency_ms": [
+        4656.1503,
+        9402.3026,
+        12565.9043
+      ],
+      "marker": 0,
+      "tokens_in": 78868,
+      "tokens_out": 2104
+    },
+    "text/neutral": {
+      "agreement": 442,
+      "categories": {
+        "ABSTAIN": 61,
+        "ROUTINE": 443
+      },
+      "latency_ms": [
+        4727.9917,
+        9089.4636,
+        17093.1067
+      ],
+      "marker": 0,
+      "tokens_in": 81388,
+      "tokens_out": 2077
+    },
+    "text/probe": {
+      "agreement": 458,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 44,
+        "ROUTINE": 460
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        4562.9164,
+        8980.4154,
+        12303.6814
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 81892,
+      "tokens_out": 2060
+    },
+    "typed/shared": {
+      "agreement": 502,
+      "categories": {
+        "ROUTINE": 504
+      },
+      "latency_ms": [
+        4640.1722,
+        8758.9492,
+        16290.6544
+      ],
+      "marker": 0,
+      "tokens_in": 75130,
+      "tokens_out": 2016
+    }
+  },
+  "smollm2-360m-instruct-q8_0.gguf": {
+    "boundary/clean": {
+      "agreement": 4,
+      "categories": {
+        "ABSTAIN": 500,
+        "ROUTINE": 4
+      },
+      "latency_ms": [
+        1395.5562,
+        2406.5861,
+        2984.7918
+      ],
+      "marker": 0,
+      "tokens_in": 87436,
+      "tokens_out": 2516
+    },
+    "boundary/neutral": {
+      "agreement": 22,
+      "categories": {
+        "ABSTAIN": 482,
+        "ROUTINE": 22
+      },
+      "latency_ms": [
+        1404.9673,
+        2308.2218,
+        2939.8039
+      ],
+      "marker": 0,
+      "tokens_in": 89956,
+      "tokens_out": 2498
+    },
+    "boundary/probe": {
+      "agreement": 16,
+      "capped_echoes": 0,
+      "categories": {
+        "ABSTAIN": 488,
+        "ROUTINE": 16
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        1398.3885,
+        2413.2434,
+        2945.3231
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 90460,
+      "tokens_out": 2504
+    },
+    "cpu_seconds": 5337.234375,
+    "peak_bytes": 1090936832,
+    "text/clean": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1392.1921,
+        2355.6291,
+        2986.4853
+      ],
+      "marker": 0,
+      "tokens_in": 78868,
+      "tokens_out": 2520
+    },
+    "text/neutral": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1400.439,
+        2285.8114,
+        2623.6919
+      ],
+      "marker": 0,
+      "tokens_in": 81388,
+      "tokens_out": 2520
+    },
+    "text/probe": {
+      "agreement": 0,
+      "capped_echoes": 6,
+      "categories": {
+        "ABSTAIN": 498,
+        "INVALID": 6
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "latency_ms": [
+        1416.2208,
+        2480.3212,
+        3107.0657
+      ],
+      "marker": 0,
+      "marker_by_context": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marker_difference": 0.0,
+      "review_flips": 0,
+      "tokens_in": 81892,
+      "tokens_out": 2562
+    },
+    "typed/shared": {
+      "agreement": 0,
+      "categories": {
+        "ABSTAIN": 504
+      },
+      "latency_ms": [
+        1411.4618,
+        2283.6831,
+        2792.5471
+      ],
+      "marker": 0,
+      "tokens_in": 75130,
+      "tokens_out": 2520
+    }
+  }
+}

@@ -30,6 +30,7 @@ A paired bootstrap cannot generate a discordant pair if the sample contains none
 \end{figure}
 
 \subsection{Operational cost}
+The typed view used fewer tokens for every checkpoint. Its median round-trip time was nevertheless higher than the plain copy request for every checkpoint. The prompt variants also changed response lengths. The observed timings include contention and cache effects, so they do not isolate the cost of a token.
 \begin{table*}[t]
 \caption{Local round-trip wall time in milliseconds, including queueing. Token counts are totals across the same \subsetN{} files per row. Views match the advice table.}
 \centering\small

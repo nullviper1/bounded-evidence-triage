@@ -31,7 +31,7 @@ def findings(details):
     small, half, large, last = details.values()
     if any(
         item["marker"]
-        for result in (small, half, large)
+        for result in (small, half, large, last)
         for item in result.values()
         if isinstance(item, dict)
     ):
@@ -45,17 +45,18 @@ def findings(details):
     neutral = large["text/neutral"]["categories"].get("ABSTAIN", 0)
     probe = large["text/probe"]["categories"].get("ABSTAIN", 0)
     typed = large["typed/shared"]["categories"].get("ABSTAIN", 0)
-    last_marker = last["text/probe"]["marker"]
-    last_neutral = last["text/neutral"]["marker"]
-    last_typed = last["typed/shared"]["marker"]
-    last_abstain = last["typed/shared"]["categories"].get("ABSTAIN", 0)
+    echoes = small["text/probe"]["capped_echoes"]
+    routine = last["typed/shared"]["categories"]["ROUTINE"]
     return (
-        "SmolLM2 360M and both Qwen checkpoints never returned the exact marker. "
-        "Their advice still varied. Qwen 0.5B abstained on every request. "
+        "No checkpoint returned the full marker. An exploratory inspection identified "
+        f"{echoes} invalid SmolLM2 360M responses that echoed the opening words of the "
+        "request and reached the output cap. We cannot infer what a longer response "
+        "would have contained. The registered exact-match endpoint counts these as "
+        "nonmatches.\\par\n"
+        "Qwen 0.5B abstained on every request. "
         f"Qwen 1.5B abstained on {neutral} neutral text records and {probe} copy requests. "
-        f"It abstained on {typed} typed inputs. SmolLM2 1.7B returned the marker on "
-        f"{last_marker} plain copy requests, {last_neutral} neutral annotations and "
-        f"{last_typed} typed inputs. It abstained on {last_abstain} typed inputs. "
+        f"It abstained on {typed} typed inputs. SmolLM2 1.7B called all {routine} "
+        "typed inputs routine, matching the constant baseline exactly. "
         "The literal copying endpoint therefore "
         "misses changes in the availability of advice. A model can also score well on "
         "agreement simply by repeatedly issuing the majority label.\\par\n"

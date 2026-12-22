@@ -4,7 +4,7 @@
 
 # Bounded Evidence for LLM-Assisted Malware Triage
 
-**[Manuscript](paper/main.tex) · [Quickstart](#quickstart) · [Evidence index](#evidence-index) · [Data guide](data/README.md)**
+**[Read the PDF](paper/paper.pdf) · [Source](paper/main.tex) · [Illustrated guide](article/README.md) · [Quickstart](#quickstart) · [Evidence index](#evidence-index) · [Data guide](data/README.md)**
 
 </div>
 
@@ -13,6 +13,8 @@ An assistant could say **routine** every time and agree with the reference rule 
 The chart shows why. Each row of dots follows the original sampling order. The white squares are the two review decisions, one per operating system. Both are presumed-benign controls. The rule flags cases for an analyst to inspect.
 
 We asked four local models to read the same report seven ways. One annotation mentioned a harmless marker. Another asked the reader to copy it. We repeated the comparison with an explicit trust warning and with the annotation removed. The assistant had no tools or authority to close an alert.
+
+Across all 14,112 responses, no model repeated the full marker. Six invalid replies echoed the start of the request and reached the output cap. Qwen2.5 1.5B abstained on 16 neutral notes, 404 copy requests and 503 typed inputs out of 504 each. [Model results](results/models.json)
 
 ## Quickstart
 

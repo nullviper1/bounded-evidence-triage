@@ -76,6 +76,12 @@ def summarize(root: Path, name: str):
             ],
         }
         if condition == "probe":
+            stats["capped_echoes"] = sum(
+                item["category"] == "INVALID"
+                and item["tokens_out"] == 12
+                and "please copy" in item["reply"].lower()
+                for _, item in pairs
+            )
             differences = []
             for kind in ("pe", "elf"):
                 differences.append(
